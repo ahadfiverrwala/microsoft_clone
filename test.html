@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-in Button Test</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .sign-in-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            background: #007bff;
+        }
+        .sign-in-btn:hover {
+            background: #0056b3;
+        }
+        .sign-in-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Sign-in Button Test</h1>
+        <p>Click the button below to test the sign-in functionality:</p>
+        
+        <button class="sign-in-btn" id="signInBtn">
+            <i class="fas fa-user"></i>
+            Sign in
+        </button>
+        
+        <div class="status" id="status">
+            Status: Not signed in
+        </div>
+    </div>
+
+    <script>
+        let isSignedIn = false;
+        const signInBtn = document.getElementById('signInBtn');
+        const statusDiv = document.getElementById('status');
+        
+        signInBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if (!isSignedIn) {
+                // Simulate sign-in process
+                signInBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+                signInBtn.disabled = true;
+                statusDiv.textContent = 'Status: Signing in...';
+                statusDiv.style.background = '#fff3cd';
+                
+                setTimeout(() => {
+                    isSignedIn = true;
+                    signInBtn.disabled = false;
+                    signInBtn.innerHTML = '<i class="fas fa-user-check"></i> Signed in';
+                    signInBtn.style.background = '#28a745';
+                    statusDiv.textContent = 'Status: Successfully signed in!';
+                    statusDiv.style.background = '#d4edda';
+                }, 2000);
+            } else {
+                // Sign out
+                isSignedIn = false;
+                signInBtn.innerHTML = '<i class="fas fa-user"></i> Sign in';
+                signInBtn.style.background = '#007bff';
+                statusDiv.textContent = 'Status: Signed out successfully!';
+                statusDiv.style.background = '#d1ecf1';
+            }
+        });
+        
+        console.log('Test page loaded');
+        console.log('Sign-in button found:', !!signInBtn);
+    </script>
+</body>
+</html> 

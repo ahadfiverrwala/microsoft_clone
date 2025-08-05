@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant - Copilot Clone</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="header-icons">
+                <i class="fas fa-file-alt"></i>
+                <i class="fas fa-pen"></i>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="ai-status">
+                <span class="status-indicator">
+                    <i class="fas fa-robot"></i>
+                    Powered by Gemini
+                </span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Chat Sidebar Toggle Button -->
+        <div class="chat-sidebar-toggle" id="chatSidebarToggle">
+            <i class="fas fa-chevron-left" id="toggleIcon"></i>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="welcome-message">
+            <h1>Hi there. What should we dive<br>into today?</h1>
+        </div>
+
+        <!-- Chat History -->
+        <div class="chat-history" id="chatHistory">
+            <!-- Chat messages will be dynamically added here -->
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="chat-input-container">
+            <div class="chat-input-box">
+                <div class="input-left">
+                    <div class="copilot-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="quick-response-dropdown">
+                        <span>Quick response</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <input type="text" id="chatInput" placeholder="Message Copilot" class="chat-input">
+                <div class="input-right">
+                    <button class="input-btn" id="attachBtn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="input-btn" id="voiceBtn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <!-- Suggested Actions -->
+        <div class="suggested-actions">
+            <div class="action-row">
+                <button class="action-btn" data-prompt="Create an image">
+                    <i class="fas fa-image"></i>
+                    Create an image
+                </button>
+                <button class="action-btn" data-prompt="Improve writing">
+                    <i class="fas fa-edit"></i>
+                    Improve writing
+                </button>
+                <button class="action-btn" data-prompt="Write a first draft">
+                    <i class="fas fa-file-alt"></i>
+                    Write a first draft
+                </button>
+                <button class="action-btn" data-prompt="Get advice">
+                    <i class="fas fa-lightbulb"></i>
+                    Get advice
+                </button>
+            </div>
+            <div class="action-row">
+                <button class="action-btn" data-prompt="Say it with care">
+                    <i class="fas fa-heart"></i>
+                    Say it with care
+                </button>
+                <button class="action-btn" data-prompt="Write a script">
+                    <i class="fas fa-film"></i>
+                    Write a script
+                </button>
+                <button class="action-btn" data-prompt="Predict the future">
+                    <i class="fas fa-crystal-ball"></i>
+                    Predict the future
+                </button>
+                <button class="action-btn" data-prompt="Draft a text">
+                    <i class="fas fa-sms"></i>
+                    Draft a text
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Quick Response Dropdown Menu -->
+    <div class="dropdown-menu" id="quickResponseMenu" style="display: none;">
+        <div class="dropdown-item" data-response="Hello! How can I help you today?">Hello! How can I help you today?</div>
+        <div class="dropdown-item" data-response="I'd be happy to assist you with that.">I'd be happy to assist you with that.</div>
+        <div class="dropdown-item" data-response="Let me think about that for a moment.">Let me think about that for a moment.</div>
+        <div class="dropdown-item" data-response="That's an interesting question!">That's an interesting question!</div>
+    </div>
+
+    <!-- History Sidebar -->
+    <div class="history-sidebar" id="historySidebar">
+        <div class="history-header">
+            <h3>Chat History</h3>
+            <button class="clear-history-btn" id="clearHistoryBtn">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+        <div class="history-list" id="historyList">
+            <!-- History items will be added here -->
+        </div>
+    </div>
+
+    <!-- Saved Responses Modal -->
+    <div class="modal" id="savedResponsesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Saved Responses</h3>
+                <button class="close-btn" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="savedResponsesList">
+                <!-- Saved responses will be listed here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
